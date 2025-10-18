@@ -119,7 +119,7 @@ Collaborators:
 * Event
 
 ---
-QRScanner
+### QRScanner
 
 Responsibilities:
 * Allows an entrant to scan a QR code and be taken to the event details page for a specific event

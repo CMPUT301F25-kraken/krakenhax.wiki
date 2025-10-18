@@ -1,6 +1,8 @@
-**Classes:**
+## Classes:
 
-**Event**
+---
+
+### Event
 
 Responsibilities:
 * Stores the data for an event such as event type, timeframe, location, etc.
@@ -14,9 +16,9 @@ Collaborators:
 * Waitlist
 * Location
 * EventList
+---
 
-
-**Waitlist**
+### Waitlist
 
 Responsibilities:
 * Tracks users signed up for an event
@@ -25,8 +27,8 @@ Collaborators:
 * Event
 * Entrant
 
-
-**EventList**
+---
+### EventList
 
 Responsibilities:
 * Stores the list of events
@@ -34,8 +36,8 @@ Responsibilities:
 Collaborators:
 * Event
 
-
-**Profile**
+---
+### Profile
 
 Responsibilities:
 * Store user information such as name, email, and profile
@@ -48,8 +50,8 @@ Collaborators:
 * Administrator
 * SignIn
 
-
-**Entrant**
+---
+### Entrant
 
 Responsibilities:
 * Join/leave the waitlist for an event
@@ -62,8 +64,8 @@ Collaborators:
 * EventList
 * Waitlist
 
-
-**Organizer**
+---
+### Organizer
 
 Responsibilities:
 * Create events
@@ -78,8 +80,8 @@ Collaborators:
 * EventList
 * EventMap
 
-
-**Administrator**
+---
+### Administrator
 
 Responsibilities:
 * View events, profiles, and images
@@ -93,8 +95,8 @@ Collaborators:
 * EventList
 * Organizers
 
-
-**SignIn**
+---
+### SignIn
 
 Responsibilities:
 * Allow a user to create an account, and select an account type (entrant, organizer, administrator)
@@ -107,8 +109,8 @@ Collaborators:
 * Organizer
 * Administrator
 
-
-**Lottery**
+---
+### Lottery
 
 Responsibilities:
 * Randomly select users from the waitlist to fill the event spaces
@@ -116,8 +118,8 @@ Responsibilities:
 Collaborators:
 * Event
 
-
-**QRScanner**
+---
+QRScanner
 
 Responsibilities:
 * Allows an entrant to scan a QR code and be taken to the event details page for a specific event
@@ -126,8 +128,8 @@ Collaborators:
 * Entrant
 * Event
 
-
-**NotifyUser**
+---
+### NotifyUser
 
 Responsibilities:
 * Send out notifications to users
@@ -135,8 +137,8 @@ Responsibilities:
 Collaborators:
 * Entrant
 
-
-**Location**
+---
+### Location
 
 Responsibilities:
 * Stores a location
@@ -144,8 +146,8 @@ Responsibilities:
 Collaborators:
 * Event
 
-
-**Database**
+---
+### Database
 
 Responsibilities:
 * Connect the app to the Firestore database
@@ -155,8 +157,8 @@ Collaborators:
 * EventList
 * Profile
 
-
-**EventMap**
+---
+### EventMap
 
 Responsibilities:
 * Provide a map of the locations of all entrants who are signed up for an event
@@ -165,3 +167,4 @@ Collaborators:
 * Event
 * Organizer
 * Location
+---

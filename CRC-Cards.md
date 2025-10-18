@@ -1,0 +1,167 @@
+**Classes:**
+
+**Event**
+
+Responsibilities:
+* Stores the data for an event such as event type, timeframe, location, etc.
+* Allows entrants to sign up for the event
+* Stores an image for the event poster
+* Keeps track of the registration period, location requirement, and maximum number of spots
+
+Collaborators:
+* Organizer
+* Entrant
+* Waitlist
+* Location
+* EventList
+
+
+**Waitlist**
+
+Responsibilities:
+* Tracks users signed up for an event
+
+Collaborators:
+* Event
+* Entrant
+
+
+**EventList**
+
+Responsibilities:
+* Stores the list of events
+
+Collaborators:
+* Event
+
+
+**Profile**
+
+Responsibilities:
+* Store user information such as name, email, and profile
+* Store user password and user type (entrant, organizer, administrator)
+* Allow the user to delete their profile
+
+Collaborators:
+* Entrant
+* Organizer
+* Administrator
+* SignIn
+
+
+**Entrant**
+
+Responsibilities:
+* Join/leave the waitlist for an event
+* View available events, as well as filter events by interests and availability
+* See a history of events that they have registered for, along with whether they were selected or not
+
+Collaborators:
+* Profile
+* Event
+* EventList
+* Waitlist
+
+
+**Organizer**
+
+Responsibilities:
+* Create events
+* Set/edit event details
+* View event waitlists
+* View a map of all users registered for an event
+* Upload/update images for event posters
+
+Collaborators:
+* Profile
+* Event
+* EventList
+* EventMap
+
+
+**Administrator**
+
+Responsibilities:
+* View events, profiles, and images
+* Remove events, profiles, and images
+* Remove organizers
+* View all notifications sent to entrants from organizers
+
+Collaborators:
+* Profile
+* Event
+* EventList
+* Organizers
+
+
+**SignIn**
+
+Responsibilities:
+* Allow a user to create an account, and select an account type (entrant, organizer, administrator)
+* Allow a user to sign into the app, validating their information with the stored user information
+* When a user logs i,n give them the correct level of access depending on their account type
+
+Collaborators:
+* Profile
+* Entrant
+* Organizer
+* Administrator
+
+
+**Lottery**
+
+Responsibilities:
+* Randomly select users from the waitlist to fill the event spaces
+
+Collaborators:
+* Event
+
+
+**QRScanner**
+
+Responsibilities:
+* Allows an entrant to scan a QR code and be taken to the event details page for a specific event
+
+Collaborators:
+* Entrant
+* Event
+
+
+**NotifyUser**
+
+Responsibilities:
+* Send out notifications to users
+
+Collaborators:
+* Entrant
+
+
+**Location**
+
+Responsibilities:
+* Stores a location
+
+Collaborators:
+* Event
+
+
+**Database**
+
+Responsibilities:
+* Connect the app to the Firestore database
+* Sync local data with the database, for example: events, user accounts, etc.
+
+Collaborators:
+* EventList
+* Profile
+
+
+**EventMap**
+
+Responsibilities:
+* Provide a map of the locations of all entrants who are signed up for an event
+
+Collaborators:
+* Event
+* Organizer
+* Location

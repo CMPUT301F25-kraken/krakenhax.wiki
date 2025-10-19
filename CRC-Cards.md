@@ -16,6 +16,9 @@ Collaborators:
 * Waitlist
 * Location
 * EventList
+* WonList
+* LostList
+* CancelList
 ---
 
 ### Waitlist
@@ -79,6 +82,10 @@ Collaborators:
 * Event
 * EventList
 * EventMap
+* WaitingList
+* LostList
+* WonList
+* CancelList
 
 ---
 ### Administrator
@@ -117,6 +124,7 @@ Responsibilities:
 
 Collaborators:
 * Event
+* WonList
 
 ---
 ### QRScanner
@@ -180,6 +188,56 @@ Collaborators:
 * WonList
 * WaitingList
 * NotifyUser
-* Entrant
-* Event
 ---
+
+### CancelList
+
+Responsibilities:
+* Store entrants from WaitingList who cancelled.
+* If they were in WonList or LostList, remove them.
+* Notify user when they cancel
+
+Collaborators:
+* WaitingList
+* WonList
+* LostList
+* NotifyUser
+* Entrant
+---
+
+### WonList
+
+Responsibilities:
+* Track entrants that were chosen and have not cancelled
+* Entrants can be removed and added until the deadline
+* At the sign-up deadline, should only contain those who have fully signed up
+
+Collaborators:
+* WaitingList
+* LostList
+* Event
+* NotifyUser
+* Entrant
+---
+
+### NotifyLog
+
+Responsibilities:
+* Store a log of all notifications made on the app
+* Track the organizer who sent the notification and the entrants who received it.
+
+Collaborators:
+* NotifyUser
+* Administrator
+---
+
+### FilterEvent
+
+Responsibilities:
+* A modified EventList with filter options applied by the user
+* Only shows events of a certain radius to the user's location
+
+Collaborators:
+* EventList
+* Event
+* Location

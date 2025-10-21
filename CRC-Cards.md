@@ -24,7 +24,7 @@ Collaborators:
 ### Waitlist
 
 Responsibilities:
-* Tracks users signed up for an event
+* Tracks users who have signed up for an event
 
 Collaborators:
 * Event
@@ -108,7 +108,7 @@ Collaborators:
 Responsibilities:
 * Allow a user to create an account, and select an account type (entrant, organizer, administrator)
 * Allow a user to sign into the app, validating their information with the stored user information
-* When a user logs i,n give them the correct level of access depending on their account type
+* When a user logs in, give them the correct level of access depending on their account type
 
 Collaborators:
 * Profile
@@ -180,9 +180,9 @@ Collaborators:
 ### LostList
 
 Responsibilities:
-* Store entrants from WaitingList that have not been chosen and have not cancelled.
-* Entrants can be moved to WonList depending on state of WonList
-* Entrants in LostList are notified when they are placed in the list.
+* Store entrants from WaitingList that have not been chosen and have not cancelled
+* Entrants can be moved to WonList depending on the state of WonList
+* Entrants in LostList are notified when they are placed in the list
 
 Collaborators:
 * WonList
@@ -193,9 +193,9 @@ Collaborators:
 ### CancelList
 
 Responsibilities:
-* Store entrants from WaitingList who cancelled.
-* If they were in WonList or LostList, remove them.
-* Notify user when they cancel
+* Store entrants from WaitingList who have cancelled
+* If they were in WonList or LostList, remove them
+* Notify the user when they cancel
 
 Collaborators:
 * WaitingList
@@ -224,7 +224,7 @@ Collaborators:
 
 Responsibilities:
 * Store a log of all notifications made on the app
-* Track the organizer who sent the notification and the entrants who received it.
+* Track the organizer who sent the notification and the entrants who received it
 
 Collaborators:
 * NotifyUser
@@ -235,7 +235,7 @@ Collaborators:
 
 Responsibilities:
 * A modified EventList with filter options applied by the user
-* Only shows events of a certain radius to the user's location
+* Only shows events that are within a radius of the user's location
 
 Collaborators:
 * EventList

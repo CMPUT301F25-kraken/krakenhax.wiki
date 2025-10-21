@@ -3,11 +3,6 @@ Figma link: https://www.figma.com/design/MIQlu2VPquRrBisCa2O6Uz/krakenhax?node-i
 
 <img alt="krakenhax_ui_mockups" src="https://github.com/user-attachments/assets/cc8528dc-5d93-465a-90d0-f507342ca571" style="width: 100vw; height: auto; max-height: 100vh; object-fit: contain;"/>
 
-Flowchart:
-
-<img  alt="krakenhax_flowchart" src="https://github.com/user-attachments/assets/f96ad749-e12a-4c37-9f1e-ce4ea717d678" style="width: 100vw; height: auto; max-height: 100vh; object-fit: contain;"/>
-
-
 ### Storyboard Sequence
 Figma Link: https://www.figma.com/design/MIQlu2VPquRrBisCa2O6Uz/krakenhax
 

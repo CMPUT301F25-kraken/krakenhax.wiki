@@ -11,10 +11,12 @@ The app integrates event discovery, filtered listings, QR scanning, and automate
 ---
 
 ## 👥 Team Members
-- [Name 1] – Product Owner  
-- [Name 2] – Developer  
-- [Name 3] – UI/UX Designer  
-- [Name 4] – QA / Documentation  
+- Amaan Sayyad
+- Logan Pope
+- Markus Henze
+- Jacob McCormick
+- Willian Grant
+- Shahbaz Qureshi 
 
 ---
 

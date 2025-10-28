@@ -1,8 +1,9 @@
-## Classes:
+## UML Diagram:
 
----
 <img width="893" height="773" alt="Project Part 2 CRC Visualization" src="https://github.com/user-attachments/assets/a780885b-f95e-4738-8638-3a8cfc97ea75" />
 
+## Classes:
+---
 
 ### Event
 

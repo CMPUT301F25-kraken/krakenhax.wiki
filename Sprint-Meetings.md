@@ -29,3 +29,30 @@ Certified HWY 2 Moment
 - Created UI design
 - Designated pull request reviewer
 - Firebase setup
+--
+**Goals for next meeting**
+--
+`Amaan`:
+- Help build notification functionality
+- Work on organizer event functions
+
+`Jacob`:
+- Integrate firebase to login/signup
+- Build administrator pages
+
+`Logan`:
+- Create list classes required for an Event
+- Implement QR code functionality
+
+`Markus`:
+- Have entrants be able to join/leave waiting list for an event
+- Features for signup of events from the details page
+
+`Shahbaz`:
+- Create feature for organizers to upload an event poster
+- Finish up any unassigned user stories
+
+`Will`:
+- Help build notification functionality
+- Build feature for accepting/declining events
+- Help implement QR code functionality

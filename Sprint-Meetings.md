@@ -31,8 +31,8 @@ Certified HWY 2 Moment
 - Firebase setup
 
 **Goals for next meeting**
-
 --
+
 `Amaan`:
 - Help build notification functionality
 - Work on organizer event functions

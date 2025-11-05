@@ -30,7 +30,9 @@ Certified HWY 2 Moment
 - Designated pull request reviewer
 - Firebase setup
 --
+
 **Goals for next meeting**
+
 --
 `Amaan`:
 - Help build notification functionality

@@ -29,7 +29,6 @@ Certified HWY 2 Moment
 - Created UI design
 - Designated pull request reviewer
 - Firebase setup
---
 
 **Goals for next meeting**
 

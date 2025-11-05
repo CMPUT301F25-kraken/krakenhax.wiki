@@ -1,1 +1,1 @@
-**Group member**: Example
+Group member: Example

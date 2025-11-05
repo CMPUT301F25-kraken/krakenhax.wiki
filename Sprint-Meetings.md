@@ -4,7 +4,7 @@ Certified HWY 2 Moment
 
 **Tasks completed**
 --
-`Amaan`:
+- <span style="color:#2E86C1; font-weight:bold;">Amaan
 - Created UI design
 - Design UML diagram based on user stories
 

@@ -35,7 +35,7 @@ The app integrates event discovery, filtered listings, QR scanning, and automate
 - **Design:** Figma  
 - **Documentation:** GitHub Wiki  
 - **Collaboration:** GitHub Projects & Issues  
-- **Backend (planned):** Firebase Firestore  
-- **Language (planned):** Java / Kotlin (Android)
+- **Backend:** Firebase Firestore  
+- **Language:** Java
 
 ---

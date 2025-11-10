@@ -58,7 +58,7 @@ Certified HWY 2 Moment
 - Build feature for accepting/declining events
 - Help implement QR code functionality
 
-## Meeting 2 - November 5th, 2025
+# Meeting 2 - November 5th, 2025
 
 Bridging HWY #2
 
@@ -74,6 +74,9 @@ Bridging HWY #2
 `Shabhaz`:
 
 `Markus`:
+- Added event details page
+- Worked on profile page
+- Cleaned up and organized code
 
 `Amaan`:
 
@@ -95,6 +98,9 @@ Bridging HWY #2
 `Shabhaz`:
 
 `Markus`:
+- Set up leaving and joining the waitlist and connect to firebase
+- Add ability to change profile picture
+- Work on my events page for entrants
 
 `Amaan`:
 

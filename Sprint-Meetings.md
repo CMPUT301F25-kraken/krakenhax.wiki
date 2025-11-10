@@ -70,6 +70,8 @@ Bridging HWY #2
 - Set up Admin page
 
 `Logan`:
+- Updated Event class
+- Created UI elements for creating an Event
 
 `Shabhaz`:
 
@@ -94,6 +96,8 @@ Bridging HWY #2
 - Make a display page for photos and a page for notifications
 
 `Logan`:
+- Connect Events to firebase storage
+- Fix UI issues regarding profile roles and permissions
 
 `Shabhaz`:
 

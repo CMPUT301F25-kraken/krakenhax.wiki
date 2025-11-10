@@ -63,7 +63,6 @@ Certified HWY 2 Moment
 Bridging HWY #2
 
 **Tasks Completed**
-
 -- 
 `Jacob`:
 - Updated Profile class and login system

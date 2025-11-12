@@ -73,7 +73,10 @@ Bridging HWY #2
 - Updated Event class
 - Created UI elements for creating an Event
 
-`Shabhaz`:
+`Shahbaz`: 
+- Updated MyEventsFragment to show org's events
+- created EntrantInfoFragment to show all lists
+- Updated MyEventDetailsFragment
 
 `Markus`:
 - Added event details page
@@ -99,7 +102,9 @@ Bridging HWY #2
 - Connect Events to firebase storage
 - Fix UI issues regarding profile roles and permissions
 
-`Shabhaz`:
+`Shahbaz`:
+- Update MyEventsFragment to show an Entrants events
+- Work on EntrantInfoFragment
 
 `Markus`:
 - Set up leaving and joining the waitlist and connect to firebase

@@ -114,3 +114,18 @@ Bridging HWY #2
 `Amaan`:
 
 `William`:
+
+# Meeting 3 - November 20th, 2025
+
+**Tasks completed**
+--
+`Markus`:
+- Updated the event page to display the number of people on the waitlist, the date and time for an event, and a countdown to the registration deadline
+- Added ability to change profile picture
+- Implemented account deletion
+
+**Goals for next meeting**
+--
+`Markus`:
+- Implement a history for an entrant
+- Have the events on the events and my events page be sorted from most recent to oldest by default

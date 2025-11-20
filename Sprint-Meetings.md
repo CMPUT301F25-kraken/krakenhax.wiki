@@ -87,9 +87,6 @@ Bridging HWY #2
 
 `William`:
 
-
-
-
 **Goals for next meeting**
 --
 
@@ -116,6 +113,8 @@ Bridging HWY #2
 `William`:
 
 # Meeting 3 - November 20th, 2025
+
+HW 2 Strikes Back
 
 **Tasks completed**
 --

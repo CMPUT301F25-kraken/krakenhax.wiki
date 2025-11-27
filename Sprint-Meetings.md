@@ -114,7 +114,7 @@ Bridging HWY #2
 
 # Meeting 3 - November 20th, 2025
 
-HW 2 Strikes Back
+HWY 2 Strikes Back
 
 **Tasks completed**
 --
@@ -131,7 +131,7 @@ HW 2 Strikes Back
 
 # Meeting 4 - November 26th, 2025
 
-Transcending HW 2
+Transcending HWY 2
 
 **Tasks completed**
 --

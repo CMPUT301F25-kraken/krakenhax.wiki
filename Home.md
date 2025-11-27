@@ -1,5 +1,5 @@
 # krakenhax
-**CMPUT 301 – Project Part 2: Preparation**
+**CMPUT 301 – Project Part 4:
 
 ---
 

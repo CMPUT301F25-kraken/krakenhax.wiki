@@ -128,3 +128,19 @@ HW 2 Strikes Back
 `Markus`:
 - Implement a history for an entrant
 - Have the events on the events and my events page be sorted from most recent to oldest by default
+
+# Meeting 4 - November 26th, 2025
+
+Transcending HW 2
+
+**Tasks completed**
+--
+`Markus`:
+- Completed the organizer page
+- Added user history
+- Make the UI refresh live
+
+**Goals for next meeting**
+--
+`Markus`:
+- Do stuff

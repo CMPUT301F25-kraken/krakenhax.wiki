@@ -1,378 +1,572 @@
 ---
-### **Class: Event**
+Class: Profile
 
-**Responsibilities:**
+Responsibilities:
 
-* Store and manage data for an event (title, timeframe, location, description, and poster image).
-* Maintain all participant lists: WaitList, WonList, LostList, CancelList, and AcceptList.
-* Handle user registration (add/remove entrants).
-* Sync event changes with Firestore (create, update, delete).
-* Manage event notification triggers (send to winners, losers, or cancellations).
-* Provide Parcelable support for passing data between fragments.
+Store user details: id, username, email, phoneNumber, type ("Admin", "Organizer", "Entrant").
 
-**Collaborators:**
+Track notification preference with notificationsEnabled.
 
-* Organizer
-* Entrant
-* WaitList
-* WonList
-* LostList
-* CancelList
-* NotifyUser
-* Firebase Firestore
+Store geolocation (latitude, longitude) for events requiring location.
 
----
+Maintain history : List<Action> of user actions (join, withdraw, accept, decline).
 
-### **Class: WaitList**
+Provide getters/setters and Parcelable support.
 
-**Responsibilities:**
+Persist profile info and updates to Firestore.
 
-* Track entrants who have signed up but not yet been selected.
-* Allow adding/removing entrants from the waitlist.
-* Clear all entrants when needed.
-* Notify entrants when they are moved to another list or when an event update occurs.
+Collaborators:
 
-**Collaborators:**
+Event (as organizer and entrant in various lists)
 
-* Event
-* Entrant
-* NotifyUser
+NotificationJ (as sender/recipient)
 
----
+NotifyUser
 
-### **Class: WonList**
+ProfileFragment
 
-**Responsibilities:**
+EventsFragment
 
-* Track entrants selected (“winners”) for event participation.
-* Support adding/removing entrants.
-* Interact with WaitList and LostList when entrants cancel.
-* Send notification when entrants are selected.
+EventFragment
 
-**Collaborators:**
+EntrantInfoFragment
 
-* Event
-* WaitList
-* LostList
-* NotifyUser
-* Entrant
+NotificationFragment
 
----
+AdminListFragment
 
-### **Class: LostList**
+ProfileViewModel
 
-**Responsibilities:**
+MainActivity
 
-* Store entrants who were not selected in the draw.
-* Notify entrants they were not chosen.
-* Manage transitions when replacement draws occur.
+FirebaseFirestore
 
-**Collaborators:**
+Class: Action
 
-* WaitList
-* WonList
-* NotifyUser
+Responsibilities:
 
----
+Represent a single user history entry (e.g., “Join waitlist”, “Accept place in event”).
 
-### **Class: CancelList**
+Store description, optional value, and associated eventId.
 
-**Responsibilities:**
+Provide simple getters for display and debugging.
 
-* Track entrants who cancel after being chosen.
-* Remove entrants from WonList and LostList when they cancel.
-* Notify the user and organizer about cancellation.
+Collaborators:
 
-**Collaborators:**
+Profile (owns a list of Action objects)
 
-* WaitList
-* WonList
-* LostList
-* NotifyUser
+EventFragment (creates actions when user joins/withdraws/accepts/declines)
 
----
+Class: Event
 
-### **Class: NotifyUser**
+Responsibilities:
 
-**Responsibilities:**
+Store and manage event data: title, eventDetails, location, categories, timeframe, dateTime, radius, poster, qrCodeURL, orgId, useGeolocation.
 
-* Manage all in-app and system-level notifications using Android’s `NotificationManager`.
-* Create notification channels for the app.
-* Send notifications to single users (`sendNotification`).
-* Broadcast notifications to multiple recipients (`sendBroadcast`).
-* Log or skip notifications if user has opted out.
+Maintain participant lists: waitList, wonList, lostList, cancelList, acceptList.
 
-**Collaborators:**
+Enforce capacity and lottery config via waitListCap and winnerNumber.
 
-* Event
-* Profile
-* Android NotificationManager
-* NotifyLog
+Handle registration flows:
 
----
+addToWaitList, removeFromWaitList
 
-### **Class: NotifyLog**
+addToCancelList, addToAcceptList
 
-**Responsibilities:**
+Implement lottery logic in drawLottery(...):
 
-* Store a record of notifications sent.
-* Track who sent and who received notifications.
-* Provide history for administrators or debugging.
+Randomly sample winners from waitlist or lostList.
 
-**Collaborators:**
+Update wonList and lostList accordingly.
 
-* NotifyUser
-* Administrator
+Provide Parcelable support for navigation.
 
----
+Persist changes to Firestore via collaborating fragments.
 
-### **Class: Profile**
+Collaborators:
 
-**Responsibilities:**
+Profile (organizer and entrants)
 
-* Store user details (username, email, phone number, account type).
-* Manage profile updates (edit email, username, phone).
-* Track notification preference (`notificationsEnabled`).
-* Handle profile persistence through Firestore.
+EventFragment
 
-**Collaborators:**
+MyEventDetailsFragment
 
-* Event
-* NotifyUser
-* Firebase Firestore
+EntrantInfoFragment
 
----
+EventsFragment
 
-### **Class: ProfileFragment**
+NotificationJ (lottery results notifications reference events)
 
-**Responsibilities:**
+EventViewModel (QR code / image handling)
 
-* Display and update profile information.
-* Allow enabling/disabling notifications (Switch).
-* Update Firestore with modified user data.
-* Handle sign-out navigation.
+FirebaseFirestore
 
-**Collaborators:**
+MainActivity
 
-* Profile
-* Firebase Firestore
-* MainActivity
+Class: NotificationJ
 
----
+Responsibilities:
 
-### **Class: MainActivity**
+Represent a single notification record in Firestore:
 
-**Responsibilities:**
+title, body, sender, recipient, eventID, timestamp, read.
 
-* Serve as the app’s entry point and host the navigation controller.
-* Initialize notification channel for app-wide notifications.
-* Handle runtime permissions for notifications (Android 13+).
-* Manage BottomNavigationView visibility based on current fragment.
-* Maintain global state (`currentUser`, `admin`, `loggedIn`).
+Provide getters used by adapters and fragments.
 
-**Collaborators:**
+Act as a link between:
 
-* NavController
-* Firebase Firestore
-* Profile
-* NotifyUser
+Organizer/admin (sender)
 
----
+Entrant (recipient)
 
-### **Class: EventsFragment**
+Target Event (eventID)
 
-**Responsibilities:**
+Support marking notifications as read in Firestore.
 
-* Display the list of events from Firestore in real-time.
-* Listen for event updates (`addSnapshotListener`).
-* Navigate to detailed event pages (`EventFragment`).
-* Manage the RecyclerView adapter and event click listeners.
+Collaborators:
 
-**Collaborators:**
+Profile (sender, recipient)
 
-* Event
-* MyRecyclerViewAdapter
-* Firebase Firestore
-* NavController
+Event (via eventID for deep-linking)
 
----
+NotifyUser (delivers system notifications when new docs appear)
 
-### **Class: EventFragment**
+NotificationFragment
 
-**Responsibilities:**
+AdminListFragment
 
-* Display event details (title, description, location, image).
-* Allow entrants to sign up, withdraw, or cancel participation.
-* Allow organizers to delete events or send notifications.
-* Use `NotifyUser` to send in-app notifications.
-* Update Firestore whenever event participant lists change.
+EventsFragment (notification listener)
 
-**Collaborators:**
+FirebaseFirestore
 
-* Event
-* NotifyUser
-* Firebase Firestore
-* MainActivity
-* NavController
+NotifAdapterS (entrant)
 
----
+NotifAdapterJ (admin)
 
-### **Class: Organizer**
+Class: NotifyUser
 
-**Responsibilities:**
+Responsibilities:
 
-* Create and edit events.
-* View participant lists for their events.
-* Send notifications to entrants.
-* View a map of registered users.
+Encapsulate Android notification building logic.
 
-**Collaborators:**
+Respect Profile.notificationsEnabled before sending.
 
-* Event
-* NotifyUser
-* EventMap
-* WaitList
-* WonList
-* LostList
-* CancelList
+sendNotification(Profile, String) to show a single OS notification.
 
----
+sendBroadcast(List<Profile>, String) to send multiple OS notifications (where used).
 
-### **Class: Administrator**
+Configure the notification style (icon, title, text, tap behavior via PendingIntent).
 
-**Responsibilities:**
+Work with a notification channel created in MainActivity.
 
-* Monitor and manage all events and user profiles.
-* Delete events or profiles when required.
-* Review notification logs.
-* Maintain global oversight of app data.
+Collaborators:
 
-**Collaborators:**
+Profile (recipient)
 
-* Event
-* Profile
-* NotifyLog
-* NotifyUser
+MainActivity (channel initialization)
 
----
+EventFragment (join/withdraw/cancel notifications)
 
-### **Class: EventList**
+EntrantInfoFragment (e.g., “Removed from event”)
 
-**Responsibilities:**
+EventsFragment (listener-driven delivery)
 
-* Maintain a master list of all events.
-* Provide filtering and sorting capabilities.
-* Support syncing with Firestore and UI updates.
+Android NotificationManager
 
-**Collaborators:**
+Class: MainActivity
 
-* Event
-* Firebase Firestore
+Responsibilities:
 
----
+Serve as app entry point and host the NavController.
 
-### **Class: FilterEvent**
+Maintain global currentUser : Profile.
 
-**Responsibilities:**
+Initialize the notification channel for the app.
 
-* Apply filters on EventList (location radius, category, etc.).
-* Return events matching user preferences or proximity.
+Request runtime notification permissions (Android 13+).
 
-**Collaborators:**
+Configure the bottom navigation visibility based on active fragment.
 
-* EventList
-* Location
-* Profile
+Collaborators:
 
----
+Profile
 
-### **Class: Database**
+NotifyUser
 
-**Responsibilities:**
+NavController
 
-* Interface with Firebase Firestore.
-* Handle CRUD operations for Events and Profiles.
-* Maintain offline sync where applicable.
+FirebaseFirestore
 
-**Collaborators:**
+EventsFragment
 
-* EventList
-* Profile
+ProfileFragment
 
----
+EventFragment
 
-### **Class: Location**
+NotificationFragment
 
-**Responsibilities:**
+AdminListFragment
 
-* Represent an event’s physical or geolocation data.
-* Support geolocation toggling and validation.
+Class: EventsFragment
 
-**Collaborators:**
+Responsibilities:
 
-* Event
-* EventMap
+Display the list of events in a RecyclerView.
 
----
+Listen to Firestore "Events" collection via addSnapshotListener.
 
-### **Class: EventMap**
+Maintain a local List<Event> and update adapter when data changes.
 
-**Responsibilities:**
+Start the per-user notifications listener (startNotificationListener) on "Profiles/{profileId}/Notifications":
 
-* Display all event-related locations on a map.
-* Allow organizers to view entrant distribution.
+Detect new unread NotificationJ docs.
 
-**Collaborators:**
+Trigger NotifyUser to show local notifications.
 
-* Event
-* Organizer
-* Location
+Handle navigation to EventFragment when an event is clicked.
 
----
+Collaborators:
 
-### **Class: QRScanner**
+Event
 
-**Responsibilities:**
+Profile (current user)
 
-* Scan QR codes and redirect users to the corresponding event.
-* Validate and fetch event details from Firestore.
+NotificationJ
 
-**Collaborators:**
+NotifyUser
 
-* Event
-* Entrant
+FirebaseFirestore
 
----
+MyRecyclerViewAdapter
 
-### **Class: Lottery**
+NavController
 
-**Responsibilities:**
+MainActivity
 
-* Randomly select entrants from the WaitList into the WonList.
-* Trigger notifications upon selection or rejection.
+EventViewModel (indirect image loading if used through adapter)
 
-**Collaborators:**
+Class: EventFragment
 
-* Event
-* WaitList
-* WonList
-* LostList
-* NotifyUser
+Responsibilities:
 
----
+Display single event details: title, description, location, image, QR code, date/time, registration deadline.
 
-### **Class: SignIn**
+Show and manage waitlist info and capacity.
 
-**Responsibilities:**
+Handle entrant actions:
 
-* Allow users to sign up or log in.
-* Validate credentials against stored profiles.
-* Route users based on role (Entrant, Organizer, Admin).
+Sign up (join waitlist), withdraw, accept, decline, cancel.
 
-**Collaborators:**
+Enforce geolocation when useGeolocation is true:
 
-* Profile
-* Firebase Firestore
-* MainActivity
+Request location permission.
+
+Fetch location and save to Profile.
+
+Update Event and Profile history in Firestore.
+
+Wire the Accept / Decline / Signup buttons based on entrant’s status lists.
+
+Send notifications:
+
+Join / withdraw via NotifyUser.
+
+Self-cancellation via NotificationJ (Profile subcollection).
+
+Listen to changes in the corresponding Event document and refresh UI.
+
+Collaborators:
+
+Event
+
+Profile
+
+Action
+
+NotifyUser
+
+NotificationJ
+
+EventViewModel (QR code bitmap)
+
+ProfileViewModel (organizer name lookup in some flows)
+
+FirebaseFirestore
+
+MainActivity
+
+NavController
+
+Class: MyEventDetailsFragment
+
+Responsibilities:
+
+Provide organizer-facing view for a single event.
+
+Show organizer controls (edit, delete, manage entrants).
+
+Trigger the lottery:
+
+Call event.drawLottery(...).
+
+Persist updated event to Firestore.
+
+After draw, create NotificationJ entries for winners and losers in each entrant’s "Profiles/{id}/Notifications" subcollection.
+
+Navigate to EntrantInfoFragment for detailed entrant management.
+
+Collaborators:
+
+Event
+
+Profile (winners, losers, organizer)
+
+NotificationJ
+
+FirebaseFirestore
+
+EntrantInfoFragment
+
+NavController
+
+Class: EntrantInfoFragment
+
+Responsibilities:
+
+Show organizer a detailed view of entrants:
+
+Waitlisted, Won, Lost, Accepted, Cancelled (via spinner).
+
+Manage entrant lists:
+
+Remove entrant from selected list and update Firestore.
+
+Move entrants implicitly to cancel list where applicable (through Event methods).
+
+Send notifications to entrants:
+
+Use overlay to broadcast NotificationJ to:
+
+All Waitlisted, Enrolled (Won), or Cancelled entrants.
+
+Respect each Profile.notificationsEnabled when deciding whether to deliver to profile.
+
+For organizer-initiated removal:
+
+Send “Removed from event” notification (global "Notifications" collection + OS notification).
+
+Collaborators:
+
+Event
+
+Profile
+
+NotificationJ
+
+NotifyUser
+
+FirebaseFirestore
+
+ProfileAdapter
+
+MyEventDetailsFragment
+
+NavController
+
+Class: NotificationFragment
+
+Responsibilities:
+
+Display notifications for the currently logged-in entrant.
+
+Query "Profiles/{currentUserId}/Notifications" ordered by timestamp.
+
+Attach a snapshot listener to refresh list in real-time.
+
+Show notifications using NotifAdapterS.
+
+Handle notification clicks:
+
+Call openEvent(NotificationJ) to fetch the associated Event (eventID) and navigate.
+
+Collaborators:
+
+NotificationJ
+
+Event
+
+Profile (current user)
+
+FirebaseFirestore
+
+NavController
+
+MainActivity
+
+NotifAdapterS
+
+Class: AdminListFragment
+
+Responsibilities:
+
+Display a list of notifications from the global "Notifications" collection.
+
+Listen for changes to these notifications in real-time.
+
+Use NotifAdapterJ to show sender/recipient and message.
+
+Provide admin oversight into system-wide notifications.
+
+Collaborators:
+
+NotificationJ
+
+Profile (sender/recipient lookup)
+
+FirebaseFirestore
+
+NotifAdapterJ
+
+MainActivity
+
+Class: ProfileFragment
+
+Responsibilities:
+
+Display current user profile info (username, email, phone, picture).
+
+Allow the user to update profile fields and persist them to Firestore.
+
+Provide a Switch to toggle notificationsEnabled and update Firestore.
+
+Provide sign-out behavior and navigate back to login / main screens.
+
+Collaborators:
+
+Profile
+
+FirebaseFirestore
+
+MainActivity
+
+ProfileViewModel
+
+NavController
+
+Class: EventViewModel
+
+Responsibilities:
+
+Convert remote URLs (event poster / QR code images) into Bitmap objects.
+
+Expose a LiveData<Bitmap> (downloadedBitmap) observed by EventFragment.
+
+Clear cached bitmap when new event is loaded or fragment changes.
+
+Collaborators:
+
+Event
+
+EventFragment
+
+FirebaseStorage
+
+Picasso / image loading library
+
+Class: ProfileViewModel
+
+Responsibilities:
+
+Expose a LiveData<List<Profile>> that can be used across fragments (e.g., to resolve organizer names).
+
+Encapsulate Firestore profile fetching and caching logic.
+
+Provide profiles to EventsFragment, EventFragment, EntrantInfoFragment, etc.
+
+Collaborators:
+
+Profile
+
+FirebaseFirestore
+
+EventsFragment
+
+EventFragment
+
+EntrantInfoFragment
+
+ProfileFragment
+
+Class: MyRecyclerViewAdapter (Events adapter)
+
+Responsibilities:
+
+Bind Event objects to a RecyclerView row in EventsFragment.
+
+Display event title, location, date/time, and poster image.
+
+Handle click events on a row and notify EventsFragment to navigate to EventFragment.
+
+Collaborators:
+
+Event
+
+EventsFragment
+
+EventViewModel (indirectly for images)
+
+Class: ProfileAdapter
+
+Responsibilities:
+
+Bind Profile objects (entrants) to views in EntrantInfoFragment.
+
+Show basic profile info (username, email/phone).
+
+Provide UI buttons (e.g., remove) and callback to EntrantInfoFragment when organizer removes an entrant.
+
+Collaborators:
+
+Profile
+
+Event
+
+EntrantInfoFragment
+
+Class: NotifAdapterS (entrant notifications adapter)
+
+Responsibilities:
+
+Bind NotificationJ objects to the entrant notifications RecyclerView in NotificationFragment.
+
+Display notification title, body, and timestamp.
+
+Forward click events on a notification to NotificationFragment to call openEvent.
+
+Collaborators:
+
+NotificationJ
+
+NotificationFragment
+
+Class: NotifAdapterJ (admin notifications adapter)
+
+Responsibilities:
+
+Bind NotificationJ objects to the admin notification list in AdminListFragment.
+
+Resolve and display sender and recipient usernames based on profile IDs.
+
+Help admins quickly inspect system-wide notifications.
+
+Collaborators:
+
+NotificationJ
+
+Profile
+
+AdminListFragment
+
+FirebaseFirestore
 
 ---

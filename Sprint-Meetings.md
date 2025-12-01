@@ -86,6 +86,7 @@ Bridging HWY #2
 `Amaan`:
 
 `William`:
+- Added Deep Link Intent for QR Code reading.
 
 **Goals for next meeting**
 --
@@ -111,6 +112,7 @@ Bridging HWY #2
 `Amaan`:
 
 `William`:
+- Implement proper waitlist functionality
 
 # Meeting 3 - November 20th, 2025
 
@@ -123,11 +125,17 @@ HWY 2 Strikes Back
 - Added ability to change profile picture
 - Implemented account deletion
 
+`William`:
+- Implemented proper event features (Wait/Won/Lost/Accept/Cancel lists) and linked lottery function to button.
+
 **Goals for next meeting**
 --
 `Markus`:
 - Implement a history for an entrant
 - Have the events on the events and my events page be sorted from most recent to oldest by default
+
+`William`:
+- Implement rerolling when user cancels.
 
 # Meeting 4 - November 26th, 2025
 
@@ -139,6 +147,9 @@ Transcending HWY 2
 - Completed the organizer page
 - Added user history
 - Make the UI refresh live
+
+`William`:
+- Implement rerolling when user cancels.
 
 **Goals for next meeting**
 --

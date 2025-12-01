@@ -175,6 +175,7 @@ Transcending HWY 2
 - Connected Google API to app
 - Displayed location of entrants in waitlist
 - Set up Notification through firebase
+
 **Goals for next meeting**
 --
 `Markus`:

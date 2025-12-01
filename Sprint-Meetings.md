@@ -164,6 +164,10 @@ Transcending HWY 2
 - Added user history
 - Make the UI refresh live
 
+`Amaan`:
+- Updated the UML diagram
+- worked on the notification implementation after the lottery is triggered
+
 `William`:
 - Implement rerolling when user cancels.
 
@@ -186,6 +190,16 @@ Transcending HWY 2
 - Fix Admin display pages
 - Clean up UI
 - Add JavaDocs
+
+`Amaan`:
+- Wrote unit and database tests:
+  - `ProfileTest`, `EventTest`, `ActionTest`
+  - `NotificationTest`, `NotificationJTest`
+  - `EventRepositoryTest`, `NotificationRepositoryTest`
+- Updated and refined design documentation:
+  - Final UML class diagram
+  - Updated CRC cards
+  - Testing documentation and README summary of coverage.
 
 `Shahbaz`:
 - Minor bug fix 

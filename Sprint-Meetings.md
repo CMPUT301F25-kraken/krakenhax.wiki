@@ -132,7 +132,7 @@ HWY 2 Strikes Back
 - Created AdminListFragment to display required lists 
 - Set up delete event functionality
 
-`Shabhaz`:
+`Shahbaz`:
 - Update my event fragment
 - Display entrants lists in entrantInfo Fragment
 
@@ -149,7 +149,7 @@ HWY 2 Strikes Back
 - Create mock Notification class and display system for admin
 - Create delete profile functionality
 
-`Shabhaz`:
+`Shahbaz`:
 - Work on displaying location of waitlisted entrants
 - connecting Google maps API to app 
 
@@ -171,7 +171,7 @@ Transcending HWY 2
 - Created Notification class and mock display
 - Added Profile delete and image delete functionality
 
-`Shabhaz`:
+`Shahbaz`:
 - Connected Google API to app
 - Displayed location of entrants in waitlist
 - Set up Notification through firebase
@@ -187,6 +187,6 @@ Transcending HWY 2
 - Clean up UI
 - Add JavaDocs
 
-`Shabhaz`:
+`Shahbaz`:
 - Minor bug fix 
 - Set up lottery info display

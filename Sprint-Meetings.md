@@ -128,6 +128,11 @@ HWY 2 Strikes Back
 `William`:
 - Implemented proper event features (Wait/Won/Lost/Accept/Cancel lists) and linked lottery function to button.
 
+'Jacob':
+- Created AdminListFragment to display required lists 
+- Set up delete event functionality
+
+
 **Goals for next meeting**
 --
 `Markus`:
@@ -136,6 +141,10 @@ HWY 2 Strikes Back
 
 `William`:
 - Implement rerolling when user cancels.
+
+'Jacob':
+- Create mock Notification class and display system for admin
+- Create delete profile functionality
 
 # Meeting 4 - November 26th, 2025
 
@@ -151,7 +160,14 @@ Transcending HWY 2
 `William`:
 - Implement rerolling when user cancels.
 
+'Jacob':
+- Created Notification class and mock display
+- Added Profile delete and image delete functionality
+
 **Goals for next meeting**
 --
 `Markus`:
 - Do stuff
+'Jacob':
+- Fix Admin display pages
+- Clean up UI

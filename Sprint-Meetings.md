@@ -148,6 +148,7 @@ HWY 2 Strikes Back
 `Jacob`:
 - Create mock Notification class and display system for admin
 - Create delete profile functionality
+
 `Shabhaz`:
 - Work on displaying location of waitlisted entrants
 - connecting Google maps API to app 
@@ -169,6 +170,7 @@ Transcending HWY 2
 `Jacob`:
 - Created Notification class and mock display
 - Added Profile delete and image delete functionality
+
 `Shabhaz`:
 - Connected Google API to app
 - Displayed location of entrants in waitlist
@@ -178,10 +180,12 @@ Transcending HWY 2
 `Markus`:
 - Add search ability
 - add JavaDocs
+
 `Jacob`:
 - Fix Admin display pages
 - Clean up UI
 - Add JavaDocs
+
 `Shabhaz`:
 - Minor bug fix 
 - Set up lottery info display

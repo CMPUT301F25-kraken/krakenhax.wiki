@@ -80,10 +80,12 @@ Bridging HWY #2
 
 `Markus`:
 - Added event details page
-- Worked on profile page
+- Worked on the profile page
 - Cleaned up and organized code
 
 `Amaan`:
+- Updated notification class
+- staging notification functionalities
 
 `William`:
 - Added Deep Link Intent for QR Code reading.
@@ -110,6 +112,7 @@ Bridging HWY #2
 - Work on my events page for entrants
 
 `Amaan`:
+- Work on creating test cases for notification
 
 `William`:
 - Implement proper waitlist functionality
@@ -124,6 +127,10 @@ HWY 2 Strikes Back
 - Updated the event page to display the number of people on the waitlist, the date and time for an event, and a countdown to the registration deadline
 - Added ability to change profile picture
 - Implemented account deletion
+
+`Amaan`:
+- worked on actiontest, eventtest testfile implementations.
+- fixed notification bugs
 
 `William`:
 - Implemented proper event features (Wait/Won/Lost/Accept/Cancel lists) and linked lottery function to button.
@@ -141,6 +148,9 @@ HWY 2 Strikes Back
 `Markus`:
 - Implement a history for an entrant
 - Have the events on the events and my events page be sorted from most recent to oldest by default
+
+`Amaan`:
+- Implementing UI and unit tests.
 
 `William`:
 - Implement rerolling when user cancels.
@@ -167,6 +177,7 @@ Transcending HWY 2
 `Amaan`:
 - Updated the UML diagram
 - worked on the notification implementation after the lottery is triggered
+- Worked on the design documentation of the project.
 
 `William`:
 - Implement rerolling when user cancels.
@@ -192,7 +203,7 @@ Transcending HWY 2
 - Add JavaDocs
 
 `Amaan`:
-- Wrote unit and database tests:
+- Wrote unit, UI, Fragment, and database tests:
   - `ProfileTest`, `EventTest`, `ActionTest`
   - `NotificationTest`, `NotificationJTest`
   - `EventRepositoryTest`, `NotificationRepositoryTest`
@@ -200,6 +211,7 @@ Transcending HWY 2
   - Final UML class diagram
   - Updated CRC cards
   - Testing documentation and README summary of coverage.
+- Finalised design doc and testing justifications doc.
 
 `Shahbaz`:
 - Minor bug fix 

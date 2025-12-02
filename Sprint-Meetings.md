@@ -143,6 +143,10 @@ HWY 2 Strikes Back
 - Update my event fragment
 - Display entrants lists in entrantInfo Fragment
 
+`Logan`:
+- Generating QR codes
+- Scanning QR codes through external application
+
 **Goals for next meeting**
 --
 `Markus`:
@@ -162,6 +166,10 @@ HWY 2 Strikes Back
 `Shahbaz`:
 - Work on displaying location of waitlisted entrants
 - connecting Google maps API to app 
+
+`Logan`:
+- Fix UI for QR code scanning
+- Start on Filtering logic
 
 # Meeting 4 - November 26th, 2025
 
@@ -191,6 +199,9 @@ Transcending HWY 2
 - Displayed location of entrants in waitlist
 - Set up Notification through firebase
 
+`Logan`:
+- Built basic event filtering Logic
+
 **Goals for next meeting**
 --
 `Markus`:
@@ -216,3 +227,7 @@ Transcending HWY 2
 `Shahbaz`:
 - Minor bug fix 
 - Set up lottery info display
+
+`Logan`:
+- Complete event filtering Logic
+- Clean up UI
